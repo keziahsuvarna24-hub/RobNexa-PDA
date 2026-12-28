@@ -1,0 +1,1445 @@
+<!DOCTYPE html>
+<html>
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/>
+  <style>
+   :root
+{
+    color-scheme:light;
+    box-sizing:border-box;
+    padding-top:env(safe-area-inset-top,0px);
+    padding-bottom:env(safe-area-inset-bottom,0px)
+}
+html
+{
+    scroll-padding-top:env(safe-area-inset-top,0px)
+}
+body
+{
+    margin:0;
+    padding:0;
+    font:14px -apple-system,BlinkMacSystemFont,sans-serif;
+    background:#fff;
+    color:#000
+}
+img
+{
+    max-width:100%
+}
+[hidden]:not([hidden=until-found i])
+{
+    display:none!important
+}
+  </style>
+ </head>
+ <body>
+  <title>
+   RobNexa
+  </title>
+  <meta content="cover" name="claude:viewport-fit-sides"/>
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+  <style>
+   /* Layout: left-aligned landing with role cards; app = dark nav rail + working canvas.
+   Palette: deep teal ink (rail), clinical teal accent, amber for waiting, red only for emergency/critical. */
+:root
+{
+    --bg:#F1F6F6;
+    --surface:#FFFFFF;
+    --surface-2:#E7F0F0;
+    --fg:#0F2327;
+    --muted:#52696D;
+    --line:#D2E0E1;
+    --accent:#0B7F86;
+    --accent-strong:#075F65;
+    --accent-ink:#FFFFFF;
+    --accent-soft:#D6EEEF;
+    --good:#1B7F47;
+    --good-soft:#DCF2E5;
+    --warn:#9A5B00;
+    --warn-soft:#FBEACB;
+    --crit:#B7322A;
+    --crit-soft:#F9D9D5;
+    --rail:#0F2A2F;
+    --rail-fg:#D5E7E8;
+    --rail-on:#1A4046;
+    --font-display:'Space Grotesk','Noto Sans Devanagari','Noto Sans Tamil',system-ui,sans-serif;
+    --font-body:'Inter','Noto Sans Devanagari','Noto Sans Tamil',system-ui,sans-serif;
+    --font-mono:'IBM Plex Mono',ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark)
+{
+    :root:not([data-theme="light"])
+    {
+        --bg:#0A1517;
+        --surface:#111E21;
+        --surface-2:#182A2E;
+        --fg:#E4F0F1;
+        --muted:#90A9AD;
+        --line:#243A3E;
+        --accent:#3CC4CB;
+        --accent-strong:#6ADCE1;
+        --accent-ink:#05262A;
+        --accent-soft:#103B3F;
+        --good:#4CC98A;
+        --good-soft:#12301F;
+        --warn:#E8A93C;
+        --warn-soft:#38290C;
+        --crit:#F0766B;
+        --crit-soft:#3A1714;
+        --rail:#0D1D20;
+        --rail-fg:#C8DDDF;
+        --rail-on:#17353A;
+        color-scheme:dark
+    }
+}
+:root[data-theme="dark"]
+{
+    --bg:#0A1517;
+    --surface:#111E21;
+    --surface-2:#182A2E;
+    --fg:#E4F0F1;
+    --muted:#90A9AD;
+    --line:#243A3E;
+    --accent:#3CC4CB;
+    --accent-strong:#6ADCE1;
+    --accent-ink:#05262A;
+    --accent-soft:#103B3F;
+    --good:#4CC98A;
+    --good-soft:#12301F;
+    --warn:#E8A93C;
+    --warn-soft:#38290C;
+    --crit:#F0766B;
+    --crit-soft:#3A1714;
+    --rail:#0D1D20;
+    --rail-fg:#C8DDDF;
+    --rail-on:#17353A;
+    color-scheme:dark
+}
+*
+{
+    box-sizing:border-box
+}
+body
+{
+    margin:0;
+    background:var(--bg);
+    color:var(--fg);
+    font-family:var(--font-body);
+    font-size:14px;
+    line-height:1.5;
+    padding-block:16px;
+    padding-left:max(16px,env(safe-area-inset-left,0px));
+    padding-right:max(16px,env(safe-area-inset-right,0px))
+}
+h1,h2,h3
+{
+    font-family:var(--font-display);
+    margin:0;
+    text-wrap:balance;
+    letter-spacing:-.01em
+}
+h3
+{
+    font-size:16px
+}
+p
+{
+    margin:0
+}
+button,input,select,textarea
+{
+    font:inherit;
+    color:inherit
+}
+:focus-visible
+{
+    outline:2px solid var(--accent);
+    outline-offset:2px
+}
+.muted
+{
+    color:var(--muted)
+}
+.sm
+{
+    font-size:12px
+}
+.mono
+{
+    font-family:var(--font-mono)
+}
+.row
+{
+    display:flex;
+    gap:8px;
+    flex-wrap:wrap;
+    align-items:center;
+    margin-bottom:14px
+}
+.between
+{
+    display:flex;
+    justify-content:space-between;
+    gap:12px;
+    align-items:flex-start
+}
+.btn
+{
+    border:1px solid var(--line);
+    background:var(--surface);
+    border-radius:8px;
+    padding:8px 14px;
+    cursor:pointer;
+    font-weight:500
+}
+.btn:hover
+{
+    border-color:var(--accent)
+}
+.btn.primary
+{
+    background:var(--accent);
+    color:var(--accent-ink);
+    border-color:var(--accent)
+}
+.btn.primary:hover
+{
+    background:var(--accent-strong)
+}
+.btn.danger
+{
+    background:var(--crit);
+    color:#fff;
+    border-color:var(--crit)
+}
+.btn.sm
+{
+    padding:4px 10px;
+    font-size:12px
+}
+.btn:disabled
+{
+    opacity:.5;
+    cursor:not-allowed
+}
+.pill
+{
+    border:1px solid var(--line);
+    background:var(--surface);
+    border-radius:999px;
+    padding:5px 14px;
+    cursor:pointer
+}
+.pill.on
+{
+    background:var(--accent);
+    border-color:var(--accent);
+    color:var(--accent-ink)
+}
+.chip
+{
+    display:inline-block;
+    border-radius:999px;
+    padding:2px 10px;
+    font-size:12px;
+    font-weight:500;
+    background:var(--surface-2);
+    color:var(--muted);
+    white-space:nowrap
+}
+.chip.good
+{
+    background:var(--good-soft);
+    color:var(--good)
+}
+.chip.warn
+{
+    background:var(--warn-soft);
+    color:var(--warn)
+}
+.chip.crit
+{
+    background:var(--crit-soft);
+    color:var(--crit)
+}
+.chip.info
+{
+    background:var(--accent-soft);
+    color:var(--accent-strong)
+}
+.card
+{
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:16px;
+    min-width:0
+}
+.card.flat
+{
+    background:var(--surface-2);
+    border-color:transparent
+}
+.grid
+{
+    display:grid;
+    gap:16px;
+    margin-bottom:16px
+}
+.g2
+{
+    grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr))
+}
+.g3
+{
+    grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr))
+}
+.g4
+{
+    grid-template-columns:repeat(auto-fit,minmax(min(170px,100%),1fr))
+}
+.stack
+{
+    display:grid;
+    gap:10px
+}
+.kv
+{
+    display:flex;
+    gap:18px;
+    flex-wrap:wrap;
+    margin:12px 0
+}
+.kv div
+{
+    min-width:0
+}
+.kv dt
+{
+    font-size:11px;
+    text-transform:uppercase;
+    letter-spacing:.06em;
+    color:var(--muted)
+}
+.kv dd
+{
+    margin:0;
+    font-weight:600
+}
+.big
+{
+    font-family:var(--font-display);
+    font-size:30px;
+    font-weight:700;
+    line-height:1.1
+}
+.lab
+{
+    font-size:11px;
+    text-transform:uppercase;
+    letter-spacing:.07em;
+    color:var(--muted);
+    font-weight:600
+}
+label
+{
+    display:block;
+    font-size:12px;
+    color:var(--muted);
+    margin-bottom:4px
+}
+input,select,textarea
+{
+    width:100%;
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:8px;
+    padding:8px 10px
+}
+textarea
+{
+    min-height:130px;
+    resize:vertical
+}
+.form
+{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(min(160px,100%),1fr));
+    gap:12px;
+    align-items:end
+}
+.tw
+{
+    overflow-x:auto
+}
+table
+{
+    border-collapse:collapse;
+    width:100%;
+    min-width:480px
+}
+th
+{
+    text-align:left;
+    font-size:11px;
+    text-transform:uppercase;
+    letter-spacing:.06em;
+    color:var(--muted);
+    padding:8px 10px;
+    border-bottom:1px solid var(--line)
+}
+td
+{
+    padding:10px;
+    border-bottom:1px solid var(--line);
+    vertical-align:middle
+}
+tr:last-child td
+{
+    border-bottom:0
+}
+tr.me td
+{
+    background:var(--accent-soft)
+}
+.bar
+{
+    height:8px;
+    background:var(--surface-2);
+    border-radius:99px;
+    overflow:hidden
+}
+.bar i
+{
+    display:block;
+    height:100%;
+    background:var(--accent)
+}
+.bar i.warn
+{
+    background:var(--warn)
+}
+.bar i.crit
+{
+    background:var(--crit)
+}
+/* landing */
+.land
+{
+    max-width:1120px;
+    margin:0 auto;
+    display:grid;
+    gap:44px
+}
+.brand
+{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-family:var(--font-display);
+    font-weight:700;
+    font-size:22px
+}
+.brand b
+{
+    color:var(--accent)
+}
+.mark
+{
+    width:32px;
+    height:32px;
+    flex:none
+}
+.hero
+{
+    display:grid;
+    grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);
+    gap:40px;
+    align-items:start
+}
+.hero h1
+{
+    font-size:clamp(34px,5.6vw,62px);
+    line-height:1.02;
+    letter-spacing:-.025em;
+    margin-bottom:16px
+}
+.hero h1 span
+{
+    color:var(--accent)
+}
+.hero .lead
+{
+    font-size:17px;
+    color:var(--muted);
+    max-width:46ch
+}
+.roles
+{
+    display:grid;
+    gap:12px
+}
+.role
+{
+    display:grid;
+    grid-template-columns:44px minmax(0,1fr) auto;
+    gap:14px;
+    align-items:center;
+    text-align:left;
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:14px 16px;
+    cursor:pointer;
+    width:100%
+}
+.role:hover
+{
+    border-color:var(--accent)
+}
+.role .ic
+{
+    width:44px;
+    height:44px;
+    border-radius:10px;
+    background:var(--accent-soft);
+    color:var(--accent-strong);
+    display:grid;
+    place-items:center;
+    font-family:var(--font-display);
+    font-weight:700;
+    font-size:18px
+}
+.role b
+{
+    display:block;
+    font-family:var(--font-display);
+    font-size:17px
+}
+.role span.d
+{
+    color:var(--muted);
+    font-size:13px
+}
+.journey
+{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(130px,1fr));
+    gap:0;
+    list-style:none;
+    padding:0;
+    margin:0;
+    counter-reset:j
+}
+.journey li
+{
+    counter-increment:j;
+    padding:14px 12px 0 0;
+    border-top:3px solid var(--accent);
+    font-family:var(--font-display);
+    font-weight:600
+}
+.journey li::before
+{
+    content:counter(j);
+    display:block;
+    font-family:var(--font-mono);
+    font-size:12px;
+    color:var(--muted);
+    margin-bottom:2px
+}
+.journey li small
+{
+    display:block;
+    font:400 12px var(--font-body);
+    color:var(--muted)
+}
+.map
+{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));
+    gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+    border-radius:12px;
+    overflow:hidden
+}
+.map div
+{
+    background:var(--surface);
+    padding:12px 14px;
+    display:grid;
+    gap:2px
+}
+.map b
+{
+    font-weight:600
+}
+.map span
+{
+    color:var(--muted);
+    font-size:13px
+}
+.foot
+{
+    color:var(--muted);
+    font-size:12px
+}
+/* app */
+.app
+{
+    max-width:1280px;
+    margin:0 auto;
+    display:grid;
+    grid-template-columns:248px minmax(0,1fr);
+    gap:20px;
+    align-items:start
+}
+.side
+{
+    background:var(--rail);
+    color:var(--rail-fg);
+    border-radius:14px;
+    padding:16px;
+    position:sticky;
+    top:16px;
+    display:grid;
+    gap:14px;
+    min-width:0
+}
+.side .brand
+{
+    color:#fff;
+    font-size:19px
+}
+.side .brand b
+{
+    color:#6ADCE1
+}
+.rolebadge
+{
+    font-size:11px;
+    text-transform:uppercase;
+    letter-spacing:.08em;
+    opacity:.75
+}
+.side nav
+{
+    display:grid;
+    gap:2px
+}
+.nav
+{
+    background:none;
+    border:0;
+    color:inherit;
+    text-align:left;
+    padding:8px 10px;
+    border-radius:8px;
+    cursor:pointer;
+    display:flex;
+    justify-content:space-between;
+    gap:8px
+}
+.nav:hover
+{
+    background:var(--rail-on)
+}
+.nav.on
+{
+    background:var(--rail-on);
+    box-shadow:inset 3px 0 0 #6ADCE1;
+    font-weight:600;
+    color:#fff
+}
+.nav.em
+{
+    color:#FFB4AC
+}
+.nav .n
+{
+    font-family:var(--font-mono);
+    font-size:12px;
+    background:#6ADCE1;
+    color:#05262A;
+    border-radius:99px;
+    padding:0 7px
+}
+.side .exit
+{
+    background:none;
+    border:1px solid #2C4F55;
+    color:inherit;
+    border-radius:8px;
+    padding:6px 10px;
+    cursor:pointer
+}
+.main
+{
+    min-width:0
+}
+.top
+{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:12px;
+    flex-wrap:wrap;
+    margin-bottom:18px
+}
+.who
+{
+    display:flex;
+    gap:10px;
+    align-items:center
+}
+.av
+{
+    width:36px;
+    height:36px;
+    border-radius:50%;
+    background:var(--accent);
+    color:var(--accent-ink);
+    display:grid;
+    place-items:center;
+    font-weight:600;
+    font-size:13px
+}
+.who small
+{
+    display:block;
+    color:var(--muted);
+    line-height:1.2
+}
+.top .tools
+{
+    display:flex;
+    gap:10px;
+    align-items:center
+}
+.top select
+{
+    width:auto
+}
+.ph
+{
+    margin-bottom:18px
+}
+.ph h1
+{
+    font-size:clamp(24px,3.4vw,32px)
+}
+.ph .sub
+{
+    color:var(--muted);
+    margin-top:4px;
+    max-width:70ch
+}
+.slots
+{
+    display:flex;
+    gap:8px;
+    flex-wrap:wrap;
+    margin:12px 0
+}
+.slot
+{
+    border:1px solid var(--line);
+    background:var(--surface);
+    border-radius:8px;
+    padding:5px 12px;
+    cursor:pointer;
+    font-family:var(--font-mono);
+    font-size:13px
+}
+.slot:hover:not(:disabled)
+{
+    border-color:var(--accent)
+}
+.slot.on
+{
+    background:var(--accent);
+    color:var(--accent-ink);
+    border-color:var(--accent)
+}
+.slot:disabled
+{
+    text-decoration:line-through;
+    opacity:.45;
+    cursor:not-allowed
+}
+.confirm
+{
+    display:grid;
+    gap:10px;
+    padding-top:12px;
+    border-top:1px dashed var(--line)
+}
+.doc.off
+{
+    opacity:.75
+}
+.token
+{
+    font-family:var(--font-mono);
+    font-size:44px;
+    font-weight:500;
+    color:var(--accent-strong);
+    line-height:1
+}
+.steps
+{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(110px,1fr));
+    gap:8px;
+    list-style:none;
+    padding:0;
+    margin:0
+}
+.steps li
+{
+    border-top:3px solid var(--line);
+    padding-top:6px;
+    font-weight:500;
+    color:var(--muted)
+}
+.steps li.done
+{
+    border-color:var(--accent);
+    color:var(--fg)
+}
+.steps li.now
+{
+    border-color:var(--warn);
+    color:var(--fg)
+}
+.steps small
+{
+    display:block;
+    font-weight:400;
+    font-size:12px
+}
+.chart
+{
+    width:100%;
+    height:auto;
+    display:block
+}
+.chart text
+{
+    fill:var(--muted);
+    font:11px var(--font-body)
+}
+.chart .lv
+{
+    fill:var(--fg);
+    font-weight:600
+}
+.chart .gl
+{
+    stroke:var(--line);
+    stroke-width:1
+}
+.chart .band
+{
+    fill:var(--good-soft)
+}
+.chart .s
+{
+    fill:none;
+    stroke-width:2.5;
+    stroke-linejoin:round
+}
+.chart .s0
+{
+    stroke:var(--accent)
+}
+.chart .s1
+{
+    stroke:var(--warn)
+}
+.chart .pt0
+{
+    fill:var(--accent)
+}
+.chart .pt1
+{
+    fill:var(--warn)
+}
+.tile
+{
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:10px;
+    background:var(--surface)
+}
+.tile .u
+{
+    font-family:var(--font-display);
+    font-size:24px;
+    font-weight:700
+}
+.tile.crit
+{
+    border-color:var(--crit);
+    background:var(--crit-soft)
+}
+.tile.warn
+{
+    border-color:var(--warn);
+    background:var(--warn-soft)
+}
+.sos
+{
+    background:var(--crit-soft);
+    border:1px solid var(--crit);
+    border-radius:12px;
+    padding:18px;
+    display:grid;
+    gap:12px
+}
+.sos .num
+{
+    font-family:var(--font-mono);
+    font-size:40px;
+    font-weight:500;
+    color:var(--crit);
+    line-height:1
+}
+.list
+{
+    display:grid;
+    gap:0
+}
+.list>div
+{
+    display:flex;
+    justify-content:space-between;
+    gap:12px;
+    align-items:center;
+    padding:10px 0;
+    border-bottom:1px solid var(--line);
+    flex-wrap:wrap
+}
+.list>div:last-child
+{
+    border-bottom:0
+}
+.check
+{
+    display:flex;
+    gap:10px;
+    align-items:flex-start;
+    padding:8px 0
+}
+.check input
+{
+    width:18px;
+    height:18px;
+    margin-top:2px;
+    flex:none
+}
+.note
+{
+    border-left:3px solid var(--accent);
+    padding:8px 12px;
+    background:var(--accent-soft);
+    border-radius:0 8px 8px 0;
+    font-size:13px
+}
+details summary
+{
+    cursor:pointer;
+    color:var(--accent-strong);
+    font-weight:500
+}
+#toast
+{
+    position:fixed;
+    left:50%;
+    transform:translateX(-50%) translateY(20px);
+    bottom:calc(20px + env(safe-area-inset-bottom,0px));
+    background:var(--fg);
+    color:var(--bg);
+    padding:10px 16px;
+    border-radius:10px;
+    opacity:0;
+    pointer-events:none;
+    transition:.2s;
+    max-width:min(92vw,460px);
+    z-index:20
+}
+#toast.show
+{
+    opacity:1;
+    transform:translateX(-50%)
+}
+@media(max-width:860px)
+{
+    .hero
+    {
+        grid-template-columns:1fr
+    }
+    .app
+    {
+        grid-template-columns:1fr
+    }
+    .side
+    {
+        position:static;
+        padding:12px
+    }
+    .side nav
+    {
+        display:flex;
+        overflow-x:auto;
+        gap:4px;
+        padding-bottom:4px
+    }
+    .nav
+    {
+        white-space:nowrap
+    }
+    .nav.on
+    {
+        box-shadow:inset 0 -3px 0 #6ADCE1
+    }
+}
+@media(prefers-reduced-motion:reduce)
+{
+    #toast
+    {
+        transition:none
+    }
+}
+  </style>
+  <div id="root">
+  </div>
+  <div aria-live="polite" id="toast" role="status">
+  </div>
+  <script>
+   (function(){
+'use strict';
+const $=(s,e)=>(e||document).querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const inr=n=>'₹'+Math.round(n).toLocaleString('en-IN');
+const chip=(t,c)=>`<span class="chip ${c||''}">${t}</span>`;
+const btn=(l,a,g,c)=>`<button class="btn ${c||''}" data-act="${a}" data-arg="${esc(g==null?'':g)}">${l}</button>`;
+const opts=(arr,sel)=>arr.map(([v,l])=>`<option value="${v}" ${String(v)===String(sel)?'selected':''}>${l}</option>`).join('');
+const bar=p=>`<div class="bar"><i class="${p>=90?'crit':p>=75?'warn':''}" style="width:${Math.min(100,p)}%"></i></div>`;
+const head=(t,s)=>`<div class="ph"><h1>${t}</h1>${s?`<p class="sub">${s}</p>`:''}</div>`;
+
+const ME='Anika Rao';
+const now=new Date();
+const fd=d=>d.toLocaleDateString('en-GB',{day:'2-digit',month:'short'});
+const TL=fd(now);
+const DAYS=['Today, '+fd(now),'Tomorrow, '+fd(new Date(now.getTime()+864e5))];
+
+const S={role:null,view:'home',lang:'en',day:0,spec:'All',pick:'',vt:'bp',bg:'All',q:'',dl:'en',rec:0,ans:'',
+ cost:{doc:'d1',tests:{},proc:'0',days:0,room:'ward'},
+ tl:{d1:'A',d2:'B',d3:'C',d4:'D',d5:'E'},
+ docs:[
+  {id:'d1',n:'Dr. Meera Iyer',sp:'Cardiology',rm:'Room 204',fee:800,avg:12,hrs:'Mon–Sat · 09:00–19:00',ok:true,sl:[['16:30','17:00','17:30','18:00'],['09:30','10:00','10:30','15:00']]},
+  {id:'d2',n:'Dr. Rohan Kulkarni',sp:'General Medicine',rm:'Room 108',fee:500,avg:8,hrs:'Mon–Sat · 09:00–19:00',ok:true,sl:[['16:15','16:45','17:15'],['09:00','09:30','11:00','14:30']]},
+  {id:'d3',n:'Dr. Sana Qureshi',sp:'Orthopaedics',rm:'Room 311',fee:700,avg:15,hrs:'Mon–Fri · 10:00–18:00',ok:true,sl:[['16:30','17:30'],['10:00','11:30','15:30']]},
+  {id:'d4',n:'Dr. Vikram Bose',sp:'Paediatrics',rm:'Room 115',fee:600,avg:10,hrs:'Mon–Sat · 09:00–17:00',ok:true,sl:[['16:00','16:20','16:40'],['09:20','10:40','12:00']]},
+  {id:'d5',n:'Dr. Lakshmi Nair',sp:'Gynaecology',rm:'Room 220',fee:700,avg:14,hrs:'Mon–Fri · 10:00–18:00',ok:false,sl:[[],['10:00','11:00']]}
+ ],
+ taken:{'d1|0|17:00':1},
+ appts:[
+  {id:1,doc:'d1',day:0,time:'15:30',pt:'Rahul Verma',reason:'ECG review',st:'Completed'},
+  {id:2,doc:'d1',day:0,time:'16:00',pt:'Suresh Kumar',reason:'Chest pain follow-up',st:'In consultation'},
+  {id:3,doc:'d1',day:0,time:'16:30',pt:'Priya Nair',reason:'Palpitations',st:'Booked'},
+  {id:4,doc:'d1',day:0,time:'17:00',pt:ME,reason:'BP review',st:'Booked'},
+  {id:5,doc:'d1',day:0,time:'17:30',pt:'Imran Sheikh',reason:'Post-MI check',st:'Booked'},
+  {id:6,doc:'d1',day:1,time:'09:30',pt:'Meena Joshi',reason:'Echo report',st:'Booked'}
+ ],
+ queue:[
+  {tok:'A-09',doc:'d1',pt:'Rahul Verma',st:'done'},{tok:'A-10',doc:'d1',pt:'Suresh Kumar',st:'in'},
+  {tok:'A-11',doc:'d1',pt:'Priya Nair',st:'wait'},{tok:'A-12',doc:'d1',pt:ME,st:'wait'},
+  {tok:'A-13',doc:'d1',pt:'Imran Sheikh',st:'wait'},{tok:'A-14',doc:'d1',pt:'Meena Joshi',st:'wait'},
+  {tok:'B-05',doc:'d2',pt:'Kiran Patel',st:'in'},{tok:'B-06',doc:'d2',pt:'Asha Menon',st:'wait'},{tok:'B-07',doc:'d2',pt:'Dev Malhotra',st:'wait'},
+  {tok:'C-02',doc:'d3',pt:'Farah Khan',st:'wait'},{tok:'C-03',doc:'d3',pt:'Naveen Rao',st:'wait'}
+ ],
+ meds:[
+  {id:1,n:'Metoprolol 25 mg',t:'08:00',note:'After breakfast',taken:true,on:true},
+  {id:2,n:'Aspirin 75 mg',t:'13:30',note:'After lunch',taken:true,on:true},
+  {id:3,n:'Clopidogrel 75 mg',t:'20:00',note:'With dinner',taken:false,on:true},
+  {id:4,n:'Atorvastatin 20 mg',t:'21:30',note:'At bedtime',taken:false,on:true}
+ ],
+ vit:{bp:{l:['17 Oct','24 Oct','31 Oct','07 Nov','12 Nov'],s:[148,144,141,136,132],d:[94,92,90,86,84]},
+  glu:{l:['17 Oct','24 Oct','31 Oct','07 Nov','12 Nov'],v:[118,112,109,104,101]},
+  wt:{l:['17 Oct','24 Oct','31 Oct','07 Nov','12 Nov'],v:[72.4,72.1,71.8,71.5,71.2]}},
+ checks:[{n:'Lipid profile',d:'20 Nov',st:'Due soon'},{n:'ECG',d:'28 Nov',st:'Scheduled'},{n:'Cardiology review',d:'21 Nov',st:'Scheduled'},{n:'HbA1c',d:'02 Nov',st:'Done'}],
+ contacts:[{n:'Kavita Rao (sister)',num:'+91 90000 00001'},{n:'Dr. Meera Iyer (clinic desk)',num:'+91 90000 00002'}],
+ ers:[{n:'RobNexa City Hospital',w:'~6 min',icu:3,km:'2.4 km'},{n:'St. Anne Medical Centre (sample)',w:'~12 min',icu:1,km:'4.1 km'},{n:'Lakeview Emergency Care (sample)',w:'~4 min',icu:0,km:'5.8 km'}],
+ blood:[
+  {n:'RobNexa Hospital Blood Centre',ver:'Today, 09:40',st:{'A+':14,'A-':3,'B+':19,'B-':2,'O+':26,'O-':4,'AB+':7,'AB-':1}},
+  {n:'City Voluntary Blood Bank (sample)',ver:'Today, 08:15',st:{'A+':9,'A-':0,'B+':11,'B-':1,'O+':15,'O-':2,'AB+':4,'AB-':0}},
+  {n:'Red Thread Blood Bank (sample)',ver:'Yesterday, 18:30',st:{'A+':22,'A-':5,'B+':16,'B-':3,'O+':30,'O-':6,'AB+':8,'AB-':2}}
+ ],
+ ph:['Hospital Pharmacy','CityCare Chemist (sample)','HealthPlus Store (sample)'],
+ rx:[
+  {n:'Atorvastatin 20 mg',p:96,s:[48,12,0]},{n:'Metoprolol 25 mg',p:48,s:[60,30,22]},{n:'Aspirin 75 mg',p:14,s:[200,80,10]},
+  {n:'Clopidogrel 75 mg',p:86,s:[9,0,14]},{n:'Amlodipine 5 mg',p:42,s:[75,40,0]},{n:'Metformin 500 mg',p:28,s:[120,55,60]},
+  {n:'Paracetamol 650 mg',p:32,s:[300,120,90]},{n:'Pantoprazole 40 mg',p:76,s:[64,18,6]},{n:'Amoxicillin 500 mg',p:110,s:[35,0,8]},
+  {n:'Insulin glargine pen',p:680,s:[6,2,0]}
+ ],
+ surg:[
+  {t:'08:00',pt:'Imran Sheikh',pr:'Coronary angiography',dr:'Dr. Meera Iyer',ot:'OT 2',st:'Completed'},
+  {t:'11:00',pt:'Joseph Thomas',pr:'Laparoscopic appendicectomy',dr:'Dr. Rohan Kulkarni',ot:'OT 1',st:'Completed'},
+  {t:'15:30',pt:'Farah Khan',pr:'Knee arthroscopy',dr:'Dr. Sana Qureshi',ot:'OT 3',st:'In progress'},
+  {t:'18:00',pt:'Lakshmi Pillai',pr:'Angioplasty (1 stent)',dr:'Dr. Meera Iyer',ot:'OT 2',st:'Scheduled'},
+  {t:'Tomorrow 09:00',pt:'Rahul Verma',pr:'Pacemaker check',dr:'Dr. Meera Iyer',ot:'OT 2',st:'Scheduled'}
+ ],
+ recs:[
+  {n:'Anika Rao',age:46,sx:'F',cond:'Hypertension; after angioplasty',al:'Penicillin',bp:'132/84',last:'12 Nov',meds:'Aspirin, Clopidogrel, Atorvastatin, Metoprolol',cons:'Granted · 30 days'},
+  {n:'Suresh Kumar',age:61,sx:'M',cond:'Stable angina; type 2 diabetes',al:'None known',bp:'146/92',last:'09 Nov',meds:'Metoprolol, Metformin, Aspirin',cons:'Granted · 14 days'},
+  {n:'Priya Nair',age:38,sx:'F',cond:'Palpitations, under evaluation',al:'None known',bp:'118/76',last:'14 Nov',meds:'None',cons:'Granted · 30 days'},
+  {n:'Imran Sheikh',age:54,sx:'M',cond:'3 months after heart attack',al:'Sulfa drugs',bp:'126/80',last:'14 Nov',meds:'Aspirin, Clopidogrel, Atorvastatin, Ramipril',cons:'Granted · 60 days'},
+  {n:'Joseph Thomas',age:29,sx:'M',cond:'Appendicitis, admitted',al:'None known',bp:'122/78',last:'14 Nov',meds:'Paracetamol',cons:'Granted · 7 days'}
+ ],
+ fups:[{pt:'Anika Rao',why:'Post-angioplasty review',due:'21 Nov',st:'Pending'},{pt:'Imran Sheikh',why:'Lipid profile result',due:'18 Nov',st:'Pending'},{pt:'Suresh Kumar',why:'Stress test booking',due:'16 Nov',st:'Pending'}],
+ notes:[{id:1,pt:ME,dr:'Dr. Meera Iyer',date:'12 Nov',title:'After your angioplasty',
+  text:'Continue dual antiplatelet therapy: aspirin 75 mg OD and clopidogrel 75 mg OD. Atorvastatin 20 mg HS. Avoid strenuous exertion for 7 days; ambulate as tolerated. Keep the radial puncture site dry; report swelling, bleeding or numbness of the hand. Report chest pain, dyspnea or syncope immediately. Review in cardiology OPD in 7 days.',
+  tr:{hi:['अपनी दो रक्त पतला करने वाली दवाइयाँ जारी रखें: एस्पिरिन 75 mg दिन में एक बार और क्लोपिडोग्रेल 75 mg दिन में एक बार।',
+   'एटोरवास्टेटिन 20 mg सोते समय लें।',
+   '7 दिन तक भारी शारीरिक मेहनत न करें; जितना आरामदायक लगे उतना चलें-फिरें।',
+   'कलाई का वह हिस्सा जहाँ पतली नली डाली गई थी, सूखा रखें; सूजन, खून बहना या हाथ सुन्न होने पर बताएँ।',
+   'सीने में दर्द, साँस फूलना या बेहोशी हो तो तुरंत अस्पताल को बताएँ।',
+   '7 दिनों में हृदय रोग क्लिनिक में दिखाने आएँ।'],
+  ta:['உங்கள் இரண்டு இரத்தம் உறைவதைத் தடுக்கும் மாத்திரைகளைத் தொடர்ந்து எடுத்துக்கொள்ளுங்கள்: ஆஸ்பிரின் 75 mg தினமும் ஒரு முறை, க்ளோபிடோக்ரல் 75 mg தினமும் ஒரு முறை.',
+   'அடோர்வாஸ்டாடின் 20 mg இரவு உறங்கும் முன் எடுத்துக்கொள்ளுங்கள்.',
+   '7 நாட்களுக்கு கடினமான உடல் உழைப்பைத் தவிர்க்கவும்; வசதியாக இருக்கும் அளவுக்கு நடக்கவும்.',
+   'மெல்லிய குழாய் செலுத்தப்பட்ட மணிக்கட்டுப் பகுதியை உலர்வாக வைத்திருங்கள்; வீக்கம், ரத்தக் கசிவு அல்லது கை மரத்துப்போனால் தெரிவிக்கவும்.',
+   'நெஞ்சு வலி, மூச்சுத் திணறல் அல்லது மயக்கம் ஏற்பட்டால் உடனே மருத்துவமனையைத் தொடர்பு கொள்ளுங்கள்.',
+   '7 நாட்களில் இதய நல வெளிநோயாளர் பிரிவில் மறு பரிசோதனைக்கு வாருங்கள்.']}}],
+ res:[{n:'General ward beds',tot:120,occ:94},{n:'ICU beds',tot:20,occ:17},{n:'Operating theatres',tot:6,occ:3},{n:'Ventilators',tot:12,occ:5},{n:'Ambulances on duty',tot:4,occ:3}],
+ bills:[{id:'INV-2041',pt:ME,d:'Angioplasty, 2-night stay',a:168500,st:'Pending'},{id:'INV-2040',pt:'Imran Sheikh',d:'Coronary angiography',a:23400,st:'Paid'},{id:'INV-2039',pt:'Joseph Thomas',d:'Appendicectomy, 3-night stay',a:96200,st:'Pending'},{id:'INV-2038',pt:'Kiran Patel',d:'Consultation + tests',a:2650,st:'Paid'}]
+};
+
+/* ---------- helpers ---------- */
+const doc=id=>S.docs.find(d=>d.id===id);
+const ahead=q=>{const i=S.queue.indexOf(q);return S.queue.filter((x,j)=>j<i&&x.doc===q.doc&&x.st!=='done').length};
+const waitMin=q=>q.st==='in'?0:ahead(q)*doc(q.doc).avg;
+const nextTok=id=>Math.max(0,...S.queue.filter(q=>q.doc===id).map(q=>+q.tok.split('-')[1]))+1;
+const sync=()=>S.appts.forEach(a=>{if(a.day!==0)return;const q=S.queue.find(x=>x.doc===a.doc&&x.pt===a.pt);if(q)a.st=q.st==='in'?'In consultation':q.st==='done'?'Completed':'Booked'});
+const stChip=s=>s==='in'?chip('In consultation','info'):s==='wait'?chip('Waiting','warn'):chip('Done','good');
+const bpState=(s,d)=>s>=140||d>=90?['High','crit']:s>=130||d>=85?['Elevated','warn']:['Normal','good'];
+const bloodState=u=>u===0?['None','crit']:u<5?['Critical','crit']:u<10?['Low','warn']:['Available','good'];
+const rxState=u=>u===0?['Out of stock','crit']:u<15?['Low stock','warn']:['In stock','good'];
+
+const NAV={
+ patient:[['home','Overview'],['book','Book appointment'],['queue','Live queue'],['meds','Medicines'],['health','Health tracker'],['emergency','Emergency'],['blood','Blood availability'],['finder','Medicine finder'],['cost','Cost estimator'],['discharge','Discharge assistant']],
+ doctor:[['home','Today'],['appts','Appointments'],['surgery','Surgery schedule'],['records','Patient records'],['followups','Follow-ups'],['dcprep','Discharge notes']],
+ admin:[['home','Overview'],['docs','Doctors & schedules'],['queue','Patient queue'],['surgery','Surgery schedule'],['resources','Resources'],['blood','Blood bank'],['pharmacy','Pharmacy stock'],['billing','Billing']]
+};
+const L={
+ hi:{home:'सारांश',book:'अपॉइंटमेंट बुक करें',queue:'लाइव कतार',meds:'दवाइयाँ',health:'स्वास्थ्य ट्रैकर',emergency:'आपातकाल',blood:'रक्त उपलब्धता',finder:'दवा उपलब्धता',cost:'खर्च अनुमान',discharge:'डिस्चार्ज सहायक'},
+ ta:{home:'மேலோட்டம்',book:'முன்பதிவு',queue:'நேரடி வரிசை',meds:'மருந்துகள்',health:'உடல்நல கண்காணிப்பு',emergency:'அவசரநிலை',blood:'இரத்த இருப்பு',finder:'மருந்து இருப்பு',cost:'செலவு மதிப்பீடு',discharge:'டிச்சார்ஜ் உதவியாளர்'}
+};
+const lab=(k,en)=>(S.role==='patient'&&L[S.lang]&&L[S.lang][k])||en;
+const WHO={patient:[ME,'Patient','AR'],doctor:['Dr. Meera Iyer','Cardiology','MI'],admin:['Hospital Admin','Operations','HA']};
+
+/* ---------- chart ---------- */
+function chart(labels,series,band,name){
+ const W=640,H=240,l=40,r=22,t=18,b=30;
+ const all=series.flatMap(s=>s.v).concat(band||[]);
+ let lo=Math.min(...all),hi=Math.max(...all);const pad=(hi-lo)*.15||5;lo=Math.floor(lo-pad);hi=Math.ceil(hi+pad);
+ const x=i=>l+(labels.length<2?0:i*(W-l-r)/(labels.length-1)),y=v=>t+(hi-v)*(H-t-b)/(hi-lo);
+ let g='';for(let i=0;i<=4;i++){const v=lo+(hi-lo)*i/4;g+=`<line class="gl" x1="${l}" x2="${W-r}" y1="${y(v)}" y2="${y(v)}"/><text x="${l-6}" y="${y(v)+4}" text-anchor="end">${Math.round(v)}</text>`}
+ const bd=band?`<rect class="band" x="${l}" width="${W-l-r}" y="${y(band[1])}" height="${y(band[0])-y(band[1])}"/>`:'';
+ const xs=labels.map((s,i)=>`<text x="${x(i)}" y="${H-8}" text-anchor="middle">${s}</text>`).join('');
+ const ln=series.map((s,k)=>{const n=s.v.length-1;return `<polyline class="s s${k}" points="${s.v.map((v,i)=>x(i)+','+y(v)).join(' ')}"/>`+s.v.map((v,i)=>`<circle class="pt${k}" cx="${x(i)}" cy="${y(v)}" r="${i===n?5:3}"/>`).join('')+`<text class="lv" x="${x(n)}" y="${y(s.v[n])-10}" text-anchor="end">${s.v[n]}</text>`}).join('');
+ return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${name}">${bd}${g}${xs}${ln}</svg>`;
+}
+
+/* ---------- discharge simplifier (demo rules, stands in for the AI service) ---------- */
+const MAP=[['dual antiplatelet therapy','your two clot-preventing medicines'],['laparoscopic appendicectomy','keyhole surgery to remove the appendix'],['radial puncture site','wrist where the thin tube went in'],['strenuous exertion','heavy physical effort'],['ambulate as tolerated','walk around as much as feels comfortable'],['ambulate early','start walking early'],['cardiology OPD','heart clinic'],['surgical OPD','surgery clinic'],['OPD','outpatient clinic'],['dyspnea','breathlessness'],['syncope','fainting'],['sutures','stitches'],['dressing','bandage'],['post-op','after surgery'],['OD','once a day'],['BD','twice a day'],['TDS','three times a day'],['HS','at bedtime'],['PRN','only when needed']];
+const simp=t=>t.split(/\.\s+|\.$/).map(s=>s.trim()).filter(Boolean).map(s=>{MAP.forEach(([a,b])=>{s=s.replace(new RegExp('\\b'+a+'\\b','gi'),b)});return s.charAt(0).toUpperCase()+s.slice(1)+'.'});
+
+/* ---------- landing ---------- */
+const MARK='<svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="var(--accent)"/><path d="M13 8h6v5h5v6h-5v5h-6v-5H8v-6h5z" fill="var(--accent-ink)"/><circle cx="25.5" cy="6.5" r="3" fill="var(--warn)"/></svg>';
+function landing(){
+ const roles=[['patient','P','Patient','Book visits, check waiting times, keep up with medicines, track recovery.'],['doctor','D','Doctor','Run your queue and surgery list, review authorised records, send discharge notes.'],['admin','A','Hospital Admin','Manage doctors, queues, beds, blood, pharmacy stock and billing.']];
+ const map=[['Long waits and delays','Live queue with a wait estimate'],['Finding the right doctor','Availability by specialty and day'],['Unclear surgery and consult slots','Shared surgery schedule and slot booking'],['Missed doses and follow-ups','Medication and follow-up reminders'],['Tracking checkups and progress','Health tracker with trend charts'],['Slow emergency coordination','Emergency contacts and ER status'],['Finding blood fast','Verified blood-bank inventory'],['Language barriers','Hindi and Tamil for patient screens'],['Unknown costs and stock','Cost estimator and medicine finder'],['Complex discharge advice','Plain-language discharge assistant']];
+ return `<div class="land">
+ <div class="brand">${MARK}<span>Rob<b>Nexa</b></span></div>
+ <section class="hero"><div><h1>Better care,<br><span>better connections.</span></h1><p class="lead">One place from the first booking to full recovery, for patients, doctors and hospital teams.</p></div>
+ <div class="roles" role="group" aria-label="Choose your role">${roles.map(r=>`<button class="role" data-act="role" data-arg="${r[0]}"><span class="ic">${r[1]}</span><span><b>${r[2]}</b><span class="d">${r[3]}</span></span><span class="chip info">Enter</span></button>`).join('')}</div></section>
+ <section><div class="lab" style="margin-bottom:10px">The connected journey</div><ol class="journey"><li>Book<small>Pick a doctor and slot</small></li><li>Remind<small>Visit and dose alerts</small></li><li>Consult<small>Live queue, shorter waits</small></li><li>Medicate<small>Schedule and stock check</small></li><li>Track<small>Checkups and readings</small></li><li>Recover<small>Plain-language discharge</small></li></ol></section>
+ <section><div class="lab" style="margin-bottom:10px">What RobNexa takes off your plate</div><div class="map">${map.map(m=>`<div><b>${m[0]}</b><span>${m[1]}</span></div>`).join('')}</div></section>
+ <p class="foot">Prototype with sample data only. No real patient records, live availability or medical advice. Try each role, then switch back: actions in one role show up in the others.</p></div>`;
+}
+
+/* ---------- shell ---------- */
+const navHtml=()=>NAV[S.role].map(([k,en])=>{const n=k==='queue'&&S.role==='admin'?S.queue.filter(q=>q.st==='wait').length:0;return `<button class="nav ${S.view===k?'on':''} ${k==='emergency'?'em':''}" data-act="go" data-arg="${k}"><span>${lab(k,en)}</span>${n?`<span class="n">${n}</span>`:''}</button>`}).join('');
+function shell(){
+ const w=WHO[S.role];
+ return `<div class="app"><aside class="side"><div class="brand">${MARK}<span>Rob<b>Nexa</b></span></div><div class="rolebadge">${S.role==='admin'?'Hospital Admin':S.role} view</div><nav aria-label="Sections">${navHtml()}</nav><button class="exit" data-act="exit">Switch role</button></aside>
+ <main class="main"><div class="top"><div class="who"><span class="av">${w[2]}</span><div><b>${w[0]}</b><small>${w[1]}</small></div></div><div class="tools">${chip('Sample data','warn')}${S.role==='patient'?`<select id="lang" aria-label="Language" data-chg="lang">${opts([['en','English'],['hi','हिन्दी'],['ta','தமிழ்']],S.lang)}</select>`:''}</div></div><div id="view">${viewHtml()}</div></main></div>`;
+}
+const viewHtml=()=>{const f=V[S.role+'_'+S.view];return f?f():''};
+function paint(full){
+ if(!S.role){$('#root').innerHTML=landing();return}
+ if(full||!$('.app')){$('#root').innerHTML=shell();return}
+ $('#view').innerHTML=viewHtml();$('.side nav').innerHTML=navHtml();
+}
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('show'),2800)}
+
+/* ---------- shared blocks ---------- */
+function qTable(did){
+ const rows=S.queue.filter(q=>q.doc===did);
+ if(!rows.length)return '<p class="muted">Nobody in this queue.</p>';
+ return `<div class="tw"><table><thead><tr><th>Token</th><th>Patient</th><th>Status</th><th>Est. wait</th></tr></thead><tbody>${rows.map(q=>`<tr><td class="mono">${q.tok}</td><td>${esc(q.pt)}</td><td>${stChip(q.st)}</td><td>${q.st==='done'?'—':q.st==='in'?'Now':waitMin(q)+' min'}</td></tr>`).join('')}</tbody></table></div>`;
+}
+function surgery(own){
+ const rows=S.surg.map((s,i)=>[s,i]).filter(([s])=>!own||s.dr===own);
+ return head('Surgery schedule','Status changes here are visible to the whole hospital team.')+`<div class="card"><div class="tw"><table><thead><tr><th>Time</th><th>Patient</th><th>Procedure</th><th>Surgeon</th><th>Theatre</th><th>Status</th></tr></thead><tbody>${rows.map(([s,i])=>`<tr><td class="mono">${s.t}</td><td>${esc(s.pt)}</td><td>${s.pr}</td><td>${s.dr}</td><td>${s.ot}</td><td><select data-chg="surg:${i}" aria-label="Status for ${esc(s.pt)}">${opts(['Scheduled','In progress','Completed','Postponed'].map(x=>[x,x]),s.st)}</select></td></tr>`).join('')}</tbody></table></div></div>`;
+}
+function bloodGrid(b,bi,edit,filter){
+ return `<div class="grid g4" style="margin-bottom:0">${Object.keys(b.st).filter(g=>filter==='All'||g===filter).map(g=>{const u=b.st[g],s=bloodState(u);return `<div class="tile ${s[1]==='good'?'':s[1]}"><div class="lab">${g}</div><div class="u">${u}</div><div class="sm muted">${s[0]}</div>${edit?`<div class="row" style="margin:6px 0 0">${btn('−','badj',bi+','+g+',-1','sm')}${btn('+','badj',bi+','+g+',1','sm')}</div>`:''}</div>`}).join('')}</div>`;
+}
+
+/* ---------- views ---------- */
+const V={};
+// PATIENT
+V.patient_home=()=>{
+ const my=S.queue.find(q=>q.pt===ME&&q.st!=='done');
+ const nm=S.meds.filter(m=>m.on&&!m.taken).sort((a,b)=>a.t.localeCompare(b.t))[0];
+ const bp=S.vit.bp,n=bp.s.length-1,st=bpState(bp.s[n],bp.d[n]);
+ const cur=my?2:3;
+ const steps=['Book','Remind','Consult','Medicate','Track','Recover'].map((s,i)=>`<li class="${i<cur?'done':i===cur?'now':''}">${s}<small>${i<cur?'Done':i===cur?'Now':'Next'}</small></li>`).join('');
+ const ups=S.appts.filter(a=>a.pt===ME&&a.st!=='Completed');
+ return head(lab('home','Overview')+' · '+ME.split(' ')[0],'Your care in one place.')+
+ `<div class="card" style="margin-bottom:16px"><div class="lab" style="margin-bottom:8px">Your journey</div><ol class="steps">${steps}</ol></div>
+ <div class="grid g3">
+ <div class="card"><div class="lab">Your visit</div>${my?`<div class="token" style="margin:8px 0">${my.tok}</div><div>${doc(my.doc).n} · ${doc(my.doc).rm}</div><div class="muted">${my.st==='in'?'It is your turn now.':ahead(my)+' ahead · about '+waitMin(my)+' min'}</div><div class="row" style="margin:12px 0 0">${btn('Open live queue','go','queue')}</div>`:`<p class="muted" style="margin:8px 0">No visit today.</p>${btn('Book appointment','go','book','primary')}`}</div>
+ <div class="card"><div class="lab">Next medicine</div>${nm?`<div class="big" style="margin:8px 0">${nm.t}</div><div>${nm.n}</div><div class="muted">${nm.note}</div><div class="row" style="margin:12px 0 0">${btn('Mark as taken','taken',nm.id,'primary')}</div>`:'<p style="margin:8px 0">All of today’s medicines are taken.</p>'}</div>
+ <div class="card"><div class="lab">Latest blood pressure</div><div class="big" style="margin:8px 0">${bp.s[n]}/${bp.d[n]}</div><div>${chip(st[0],st[1])} <span class="muted">${bp.l[n]}</span></div><div class="row" style="margin:12px 0 0">${btn('See trend','go','health')}</div></div></div>
+ <div class="grid g2"><div class="card"><h3 style="margin-bottom:8px">Upcoming visits</h3><div class="list">${ups.map(a=>`<div><span><b>${doc(a.doc).n}</b><br><span class="muted">${DAYS[a.day]} · ${a.time} · ${esc(a.reason)}</span></span>${chip(a.st,'info')}</div>`).join('')||'<p class="muted">None booked.</p>'}</div></div>
+ <div class="card"><h3 style="margin-bottom:8px">Checkups</h3><div class="list">${S.checks.map(c=>`<div><span><b>${c.n}</b><br><span class="muted">${c.d}</span></span>${chip(c.st,c.st==='Done'?'good':c.st==='Due soon'?'warn':'')}</div>`).join('')}</div></div></div>`;
+};
+const docCard=d=>{
+ const wait=S.queue.filter(q=>q.doc===d.id&&q.st==='wait').length,picked=S.pick.indexOf(d.id+'|'+S.day+'|')===0;
+ return `<article class="card doc ${d.ok?'':'off'}"><div class="between"><div><h3>${d.n}</h3><div class="muted">${d.sp} · ${d.rm}</div></div>${d.ok?chip('Available','good'):chip('On leave','crit')}</div>
+ <dl class="kv"><div><dt>Fee</dt><dd>${inr(d.fee)}</dd></div><div><dt>Avg consult</dt><dd>${d.avg} min</dd></div><div><dt>Waiting now</dt><dd>${wait}</dd></div></dl><div class="muted sm">${d.hrs}</div>
+ ${d.ok?`<div class="slots">${d.sl[S.day].map(t=>{const k=d.id+'|'+S.day+'|'+t;return `<button class="slot ${S.pick===k?'on':''}" ${S.taken[k]?'disabled':''} data-act="pick" data-arg="${k}">${t}</button>`}).join('')||'<span class="muted">No free slots.</span>'}</div>`:'<p class="muted" style="margin:12px 0">No slots while the doctor is on leave.</p>'}
+ ${picked?`<div class="confirm"><div><label for="reason">Reason for visit</label><input id="reason" placeholder="e.g. blood pressure review"></div><button class="btn primary" data-act="confirm">Confirm ${S.pick.split('|')[2]} · ${DAYS[S.day].split(',')[0]}</button></div>`:''}</article>`;
+};
+V.patient_book=()=>{
+ const specs=['All',...new Set(S.docs.map(d=>d.sp))];
+ return head(lab('book','Book appointment'),'Pick a specialty, a day and a free slot. Booking for today also gives you a place in the live queue.')+
+ `<div class="row">${specs.map(s=>`<button class="pill ${S.spec===s?'on':''}" data-act="spec" data-arg="${s}">${s}</button>`).join('')}</div>
+ <div class="row">${DAYS.map((d,i)=>`<button class="pill ${S.day===i?'on':''}" data-act="day" data-arg="${i}">${d}</button>`).join('')}</div>
+ <div class="grid g2">${S.docs.filter(d=>S.spec==='All'||d.sp===S.spec).map(docCard).join('')}</div>`;
+};
+V.patient_queue=()=>{
+ const mine=S.queue.filter(q=>q.pt===ME&&q.st!=='done');
+ if(!mine.length)return head(lab('queue','Live queue'))+`<div class="card"><p class="muted" style="margin-bottom:12px">You are not in any queue right now.</p>${btn('Book appointment','go','book','primary')}</div>`;
+ return head(lab('queue','Live queue'),'Tokens only are shown to other patients. Estimates update when the doctor calls the next patient.')+mine.map(m=>{
+  const d=doc(m.doc),cur=S.queue.find(q=>q.doc===m.doc&&q.st==='in'),total=S.queue.filter(q=>q.doc===m.doc).indexOf(m)+1,doneN=S.queue.filter(q=>q.doc===m.doc&&q.st==='done').length;
+  return `<div class="grid g2"><div class="card"><div class="lab">Your token</div><div class="token" style="margin:8px 0">${m.tok}</div><div><b>${d.n}</b> · ${d.rm}</div>
+  <dl class="kv"><div><dt>Now serving</dt><dd class="mono">${cur?cur.tok:'—'}</dd></div><div><dt>Ahead of you</dt><dd>${m.st==='in'?0:ahead(m)}</dd></div><div><dt>Est. wait</dt><dd>${m.st==='in'?'Your turn':'~'+waitMin(m)+' min'}</dd></div></dl>${bar(Math.round(doneN/Math.max(1,total)*100))}</div>
+  <div class="card"><h3 style="margin-bottom:8px">${d.sp} queue</h3><div class="tw"><table><thead><tr><th>Token</th><th>Status</th></tr></thead><tbody>${S.queue.filter(q=>q.doc===m.doc).map(q=>`<tr class="${q===m?'me':''}"><td class="mono">${q.tok}${q===m?' (you)':''}</td><td>${stChip(q.st)}</td></tr>`).join('')}</tbody></table></div></div></div>`}).join('');
+};
+V.patient_meds=()=>{
+ const pct=Math.round(S.meds.filter(m=>m.taken).length/Math.max(1,S.meds.length)*100);
+ return head(lab('meds','Medicines'),'Turn reminders on for each prescribed medicine and mark doses as you take them.')+
+ `<div class="card" style="margin-bottom:16px"><div class="between"><b>Today’s doses</b><span class="muted">${S.meds.filter(m=>m.taken).length} of ${S.meds.length} taken</span></div><div style="margin-top:8px">${bar(pct)}</div></div>
+ <div class="card" style="margin-bottom:16px"><div class="list">${[...S.meds].sort((a,b)=>a.t.localeCompare(b.t)).map(m=>`<div><span><span class="mono">${m.t}</span> · <b>${esc(m.n)}</b><br><span class="muted">${esc(m.note)}</span></span><span class="row" style="margin:0">${m.taken?chip('Taken','good'):chip('Due','warn')}${btn(m.taken?'Undo':'Mark taken','taken',m.id,'sm')}${btn(m.on?'Reminder on':'Reminder off','mon',m.id,'sm')}${btn('Test alert','alarm',m.id,'sm')}</span></div>`).join('')}</div></div>
+ <div class="card"><h3 style="margin-bottom:10px">Add a medicine reminder</h3><div class="form"><div><label for="mN">Medicine</label><input id="mN" placeholder="e.g. Amlodipine 5 mg"></div><div><label for="mT">Time</label><input id="mT" type="time" value="09:00"></div><div><label for="mNote">Note</label><input id="mNote" placeholder="e.g. with water"></div>${btn('Add reminder','addmed','','primary')}</div></div>`;
+};
+V.patient_health=()=>{
+ const tabs=[['bp','Blood pressure'],['glu','Fasting glucose'],['wt','Weight']],v=S.vit[S.vt];let ch,extra='';
+ if(S.vt==='bp'){const n=v.s.length-1,st=bpState(v.s[n],v.d[n]);ch=chart(v.l,[{v:v.s},{v:v.d}],null,'Blood pressure trend');extra=`<div class="row"><span class="chip info">Systolic</span><span class="chip warn">Diastolic</span>${chip(st[0],st[1])}</div>`}
+ else if(S.vt==='glu'){ch=chart(v.l,[{v:v.v}],[70,100],'Fasting glucose trend, mg/dL');extra='<div class="row"><span class="chip good">Shaded band 70–100 mg/dL</span></div>'}
+ else ch=chart(v.l,[{v:v.v}],null,'Weight trend, kg');
+ return head(lab('health','Health tracker'),'Log readings at home and watch the trend between visits. Your doctor interprets the numbers.')+
+ `<div class="row">${tabs.map(t=>`<button class="pill ${S.vt===t[0]?'on':''}" data-act="vt" data-arg="${t[0]}">${t[1]}</button>`).join('')}</div>
+ <div class="grid g2"><div class="card">${extra}${ch}</div><div class="card"><h3 style="margin-bottom:10px">Add a reading</h3><div class="form">${S.vt==='bp'?`<div><label for="vA">Systolic (mmHg)</label><input id="vA" type="number" inputmode="numeric" placeholder="130"></div><div><label for="vB">Diastolic (mmHg)</label><input id="vB" type="number" inputmode="numeric" placeholder="84"></div>`:`<div><label for="vA">${S.vt==='glu'?'Fasting glucose (mg/dL)':'Weight (kg)'}</label><input id="vA" type="number" step="0.1" placeholder="${S.vt==='glu'?'100':'71.0'}"></div>`}${btn('Save reading','addvital','','primary')}</div>
+ <h3 style="margin:18px 0 6px">Checkups</h3><div class="list">${S.checks.map(c=>`<div><span><b>${c.n}</b> <span class="muted">${c.d}</span></span>${chip(c.st,c.st==='Done'?'good':c.st==='Due soon'?'warn':'')}</div>`).join('')}</div></div></div>`;
+};
+V.patient_emergency=()=>head(lab('emergency','Emergency'),'Verified numbers and nearby emergency departments. Sample hospital data.')+
+ `<div class="sos"><div class="lab" style="color:var(--crit)">Call now</div><div class="row" style="margin:0;gap:24px"><div><div class="num">112</div><div class="muted">National emergency</div></div><div><div class="num">108</div><div class="muted">Ambulance</div></div></div><div class="row" style="margin:0">${btn('Copy 112','copy','112','danger')}${btn('Copy 108','copy','108')}${btn('Alert my contacts','alert')}</div></div>
+ <div class="grid g2" style="margin-top:16px"><div class="card"><h3 style="margin-bottom:8px">My emergency contacts</h3><div class="list">${S.contacts.map(c=>`<div><span><b>${c.n}</b><br><span class="mono muted">${c.num}</span></span>${btn('Copy number','copy',c.num,'sm')}</div>`).join('')}</div></div>
+ <div class="card"><h3 style="margin-bottom:8px">Nearby emergency departments</h3><div class="list">${S.ers.map(e=>`<div><span><b>${e.n}</b><br><span class="muted">${e.km} · ICU beds free: ${e.icu}</span></span><span>${chip('Open 24×7','good')} <span class="muted">wait ${e.w}</span></span></div>`).join('')}</div><p class="muted sm" style="margin-top:10px">Need blood? ${btn('Check blood availability','go','blood','sm')}</p></div></div>`;
+V.patient_blood=()=>{
+ const gs=['All','A+','A-','B+','B-','O+','O-','AB+','AB-'];
+ return head(lab('blood','Blood availability'),'Inventory entered by each blood bank. Always confirm by phone before travelling.')+
+ `<div class="row">${gs.map(g=>`<button class="pill ${S.bg===g?'on':''}" data-act="bg" data-arg="${g}">${g}</button>`).join('')}</div>`+
+ S.blood.map((b,i)=>`<div class="card" style="margin-bottom:16px"><div class="between" style="margin-bottom:12px"><h3>${b.n}</h3>${chip('Verified · '+b.ver,'good')}</div>${bloodGrid(b,i,false,S.bg)}</div>`).join('');
+};
+const finderRows=()=>{
+ const q=S.q.trim().toLowerCase(),list=S.rx.filter(r=>!q||r.n.toLowerCase().includes(q));
+ if(!list.length)return '<p class="muted">No medicine matches that name.</p>';
+ return `<div class="tw"><table><thead><tr><th>Medicine</th><th>Price / strip</th>${S.ph.map(p=>`<th>${p}</th>`).join('')}</tr></thead><tbody>${list.map(r=>`<tr><td><b>${r.n}</b></td><td>${inr(r.p)}</td>${r.s.map(u=>{const s=rxState(u);return `<td>${chip(s[0],s[1])}</td>`}).join('')}</tr>`).join('')}</tbody></table></div>`;
+};
+V.patient_finder=()=>head(lab('finder','Medicine finder'),'Check which pharmacy has your prescription before you go.')+
+ `<div class="card"><div class="row"><div style="flex:1;min-width:220px"><label for="rq">Search medicine</label><input id="rq" data-inp="rq" placeholder="e.g. Clopidogrel" value="${esc(S.q)}"></div></div><div class="row"><span class="muted sm">My prescriptions:</span>${S.meds.map(m=>`<button class="pill" data-act="rqset" data-arg="${esc(m.n.split(' ')[0])}">${esc(m.n.split(' ')[0])}</button>`).join('')}${btn('Clear','rqset','','sm')}</div><div id="results">${finderRows()}</div></div>`;
+const TESTS={'ECG':400,'Echocardiogram':1800,'Complete blood count':350,'Lipid profile':700,'HbA1c':550,'Chest X-ray':450,'MRI (single region)':6500};
+const PROCS=[['No procedure',0],['Coronary angiography (day care)',22000],['Angioplasty with 1 stent',145000],['Laparoscopic appendicectomy',70000],['Knee arthroscopy',85000],['Normal delivery',38000]];
+const ROOMS={ward:['General ward',1800],semi:['Semi-private room',3600],priv:['Private room',6200]};
+function costOut(){
+ const c=S.cost,d=doc(c.doc),lines=[['Consultation · '+d.n,d.fee]];
+ Object.keys(c.tests).filter(k=>c.tests[k]).forEach(k=>lines.push([k,TESTS[k]]));
+ const p=PROCS[+c.proc];if(p[1])lines.push([p[0],p[1]]);
+ const r=ROOMS[c.room],nights=Math.max(0,Math.min(14,+c.days||0));if(nights>0)lines.push([r[0]+' × '+nights+' night'+(nights>1?'s':''),r[1]*nights]);
+ const tot=lines.reduce((a,l)=>a+l[1],0),big=p[1]||nights>0,lo=tot*(big?.92:.97),hi=tot*(big?1.18:1.05);
+ return `<div class="lab">Estimated total</div><div class="big" style="margin:6px 0">${inr(lo)} – ${inr(hi)}</div><div class="muted sm" style="margin-bottom:12px">Midpoint ${inr(tot)}. Sample prices for the prototype; the final bill depends on treatment.</div><div class="list">${lines.map(l=>`<div><span>${l[0]}</span><b>${inr(l[1])}</b></div>`).join('')}</div>`;
+}
+V.patient_cost=()=>{
+ const c=S.cost;
+ return head(lab('cost','Cost estimator'),'Choose what you expect to need and see a range before you arrive.')+
+ `<div class="grid g2"><div class="card stack"><div><label for="cDoc">Consultation</label><select id="cDoc" data-cost="doc">${opts(S.docs.map(d=>[d.id,d.n+' · '+d.sp]),c.doc)}</select></div>
+ <div><div class="lab" style="margin-bottom:4px">Tests</div>${Object.keys(TESTS).map((k,i)=>`<label class="check" for="t${i}" style="color:var(--fg);font-size:14px;margin:0"><input id="t${i}" type="checkbox" data-cost="t:${k}" ${c.tests[k]?'checked':''}><span>${k} <span class="muted">${inr(TESTS[k])}</span></span></label>`).join('')}</div>
+ <div><label for="cProc">Procedure</label><select id="cProc" data-cost="proc">${opts(PROCS.map((p,i)=>[i,p[0]+(p[1]?' · '+inr(p[1]):'')]),c.proc)}</select></div>
+ <div class="form"><div><label for="cDays">Nights in hospital</label><input id="cDays" type="number" min="0" max="14" value="${c.days}" data-cost="days"></div><div><label for="cRoom">Room</label><select id="cRoom" data-cost="room">${opts(Object.keys(ROOMS).map(k=>[k,ROOMS[k][0]+' · '+inr(ROOMS[k][1])+'/night']),c.room)}</select></div></div></div>
+ <div class="card flat" id="costOut" style="align-self:start">${costOut()}</div></div>`;
+};
+V.patient_discharge=()=>{
+ const note=S.notes.filter(n=>n.pt===ME).slice(-1)[0];
+ if(!note)return head(lab('discharge','Discharge assistant'))+'<div class="card"><p class="muted">No discharge notes yet. They appear here after your doctor approves them.</p></div>';
+ const en=simp(note.text);let lines=en,warn='';
+ if(S.dl!=='en'){if(note.tr&&note.tr[S.dl])lines=note.tr[S.dl];else warn='<div class="note" style="margin-bottom:10px">This note is shown in English. In the live product, the AI service translates each approved note into your language.</div>'}
+ const qs=[['back','When do I come back?'],['avoid','What should I avoid?'],['urgent','When should I call urgently?']];
+ return head(lab('discharge','Discharge assistant'),'Your doctor’s approved instructions, rewritten in plain language.')+
+ `<div class="grid g2"><div class="card"><div class="between" style="margin-bottom:10px"><div><h3>${esc(note.title)}</h3><div class="muted">${esc(note.dr)} · ${note.date}</div></div>${chip('Doctor approved','good')}</div>
+ <div class="row">${[['en','English'],['hi','हिन्दी'],['ta','தமிழ்']].map(l=>`<button class="pill ${S.dl===l[0]?'on':''}" data-act="dl" data-arg="${l[0]}">${l[1]}</button>`).join('')}</div>${warn}
+ <div class="lab">Your checklist</div>${lines.map((l,i)=>`<label class="check" for="dc${i}" style="color:var(--fg);font-size:14px;margin:0"><input id="dc${i}" type="checkbox"><span>${esc(l)}</span></label>`).join('')}
+ <details style="margin-top:10px"><summary>Doctor’s original note</summary><p class="muted" style="margin-top:6px">${esc(note.text)}</p></details></div>
+ <div class="card"><h3 style="margin-bottom:6px">Ask about your note</h3><p class="muted sm" style="margin-bottom:10px">Answers come only from the note your doctor approved.</p><div class="row">${qs.map(q=>`<button class="pill" data-act="ask" data-arg="${q[0]}">${q[1]}</button>`).join('')}</div>
+ <div id="ans">${S.ans?S.ans:'<p class="muted">Pick a question.</p>'}</div></div></div>`;
+};
+// DOCTOR
+V.doctor_home=()=>{
+ const q=S.queue.filter(x=>x.doc==='d1'),cur=q.find(x=>x.st==='in'),w=q.filter(x=>x.st==='wait').length,done=q.filter(x=>x.st==='done').length;
+ const cases=S.surg.filter(s=>s.dr==='Dr. Meera Iyer'&&s.st!=='Completed').length;
+ return head('Today','Your queue, updated live. Calling the next patient updates their screen.')+
+ `<div class="grid g4"><div class="card"><div class="lab">In consultation</div><div class="big" style="margin-top:6px">${cur?cur.tok:'—'}</div><div class="muted">${cur?esc(cur.pt):'Nobody yet'}</div></div><div class="card"><div class="lab">Waiting</div><div class="big" style="margin-top:6px">${w}</div></div><div class="card"><div class="lab">Seen today</div><div class="big" style="margin-top:6px">${done}</div></div><div class="card"><div class="lab">Surgeries left</div><div class="big" style="margin-top:6px">${cases}</div></div></div>
+ <div class="card"><div class="between" style="margin-bottom:10px"><h3>My queue · ${doc('d1').rm}</h3>${btn('Call next patient','callnext','d1','primary')}</div>${qTable('d1')}</div>`;
+};
+V.doctor_appts=()=>head('Appointments','Everything booked with you, including bookings made from patient accounts.')+
+ `<div class="card"><div class="tw"><table><thead><tr><th>When</th><th>Patient</th><th>Reason</th><th>Status</th></tr></thead><tbody>${S.appts.filter(a=>a.doc==='d1').sort((a,b)=>a.day-b.day||a.time.localeCompare(b.time)).map(a=>`<tr><td><span class="mono">${a.time}</span> <span class="muted">${DAYS[a.day].split(',')[0]}</span></td><td>${esc(a.pt)}</td><td>${esc(a.reason)}</td><td>${chip(a.st,a.st==='Completed'?'good':a.st==='In consultation'?'info':'')}</td></tr>`).join('')}</tbody></table></div></div>`;
+V.doctor_surgery=()=>surgery('Dr. Meera Iyer');
+V.doctor_records=()=>{
+ const r=S.recs[S.rec];
+ return head('Patient records','Only patients who granted access appear here. Sample records.')+
+ `<div class="grid g2"><div class="card"><div class="list">${S.recs.map((p,i)=>`<div><span><b>${p.n}</b><br><span class="muted">${p.age} · ${p.sx} · ${p.cond}</span></span>${btn(i===S.rec?'Viewing':'Open','rec',i,i===S.rec?'sm primary':'sm')}</div>`).join('')}</div></div>
+ <div class="card"><div class="between"><h3>${r.n}</h3>${chip('Access: '+r.cons,'info')}</div><dl class="kv"><div><dt>Age / sex</dt><dd>${r.age} / ${r.sx}</dd></div><div><dt>Last BP</dt><dd>${r.bp}</dd></div><div><dt>Last visit</dt><dd>${r.last}</dd></div></dl><div class="list"><div><span class="muted">Conditions</span><span>${r.cond}</span></div><div><span class="muted">Allergies</span><span>${r.al}</span></div><div><span class="muted">Medicines</span><span>${r.meds}</span></div></div></div></div>`;
+};
+V.doctor_followups=()=>head('Follow-ups','Send a reminder so patients return for results and reviews.')+
+ `<div class="card"><div class="list">${S.fups.map((f,i)=>`<div><span><b>${f.pt}</b><br><span class="muted">${f.why} · due ${f.due}</span></span>${f.st==='Pending'?btn('Send reminder','remind',i,'sm primary'):chip('Reminder queued','good')}</div>`).join('')}</div></div>`;
+V.doctor_dcprep=()=>{
+ const sample='Day 2 after laparoscopic appendicectomy. Take paracetamol 650 mg TDS PRN for pain. Keep the dressing dry for 48 hours; sutures will be removed at review. Ambulate early. Report fever, vomiting or increasing abdominal pain immediately. Review in surgical OPD in 7 days.';
+ return head('Discharge notes','Write the clinical note. The patient sees an approved, plain-language version in their Discharge assistant.')+
+ `<div class="grid g2"><div class="card stack"><div><label for="dcPt">Patient</label><select id="dcPt">${opts(S.recs.map(p=>[p.n,p.n]),'Joseph Thomas')}</select></div><div><label for="dcText">Clinical instructions</label><textarea id="dcText" data-inp="dcprev">${sample}</textarea></div>${btn('Approve and send to patient','dcapprove','','primary')}</div>
+ <div class="card"><div class="lab" style="margin-bottom:6px">Plain-language preview</div><div id="dcprev">${simp(sample).map(l=>`<div class="check"><span>•</span><span>${esc(l)}</span></div>`).join('')}</div><p class="muted sm" style="margin-top:8px">The preview uses simple rules in this prototype. The live product uses an AI service, and nothing reaches the patient until you approve.</p></div></div>
+ <div class="card"><h3 style="margin-bottom:6px">Sent notes</h3><div class="list">${S.notes.map(n=>`<div><span><b>${esc(n.pt)}</b> <span class="muted">${n.date}</span></span>${chip('Approved','good')}</div>`).join('')}</div></div>`;
+};
+// ADMIN
+V.admin_home=()=>{
+ const wait=S.queue.filter(q=>q.st==='wait'),avg=wait.length?Math.round(wait.reduce((a,q)=>a+waitMin(q),0)/wait.length):0;
+ const own=S.blood[0].st,low=Object.keys(own).filter(g=>own[g]<5),lowRx=S.rx.filter(r=>r.s[0]<15),off=S.docs.filter(d=>!d.ok);
+ const alerts=[];if(low.length)alerts.push(['Blood centre low: '+low.join(', '),'crit','blood']);if(lowRx.length)alerts.push([lowRx.length+' medicines low in the hospital pharmacy','warn','pharmacy']);if(off.length)alerts.push([off.map(d=>d.n).join(', ')+' on leave','warn','docs']);
+ const unpaid=S.bills.filter(b=>b.st==='Pending').reduce((a,b)=>a+b.a,0);
+ return head('Overview','What needs attention across the hospital right now.')+
+ `<div class="grid g4"><div class="card"><div class="lab">Patients waiting</div><div class="big" style="margin-top:6px">${wait.length}</div></div><div class="card"><div class="lab">Average wait</div><div class="big" style="margin-top:6px">${avg} min</div></div><div class="card"><div class="lab">Surgeries in progress</div><div class="big" style="margin-top:6px">${S.surg.filter(s=>s.st==='In progress').length}</div></div><div class="card"><div class="lab">Unpaid bills</div><div class="big" style="margin-top:6px">${inr(unpaid)}</div></div></div>
+ <div class="grid g2"><div class="card"><h3 style="margin-bottom:8px">Needs attention</h3><div class="list">${alerts.map(a=>`<div><span>${chip(a[1]==='crit'?'Urgent':'Watch',a[1])} ${a[0]}</span>${btn('Open','go',a[2],'sm')}</div>`).join('')||'<p class="muted">Nothing urgent.</p>'}</div></div>
+ <div class="card"><h3 style="margin-bottom:10px">Capacity</h3><div class="stack">${S.res.map(r=>{const p=Math.round(r.occ/r.tot*100);return `<div><div class="between sm"><span>${r.n}</span><span class="muted">${r.occ}/${r.tot}</span></div>${bar(p)}</div>`}).join('')}</div></div></div>`;
+};
+V.admin_docs=()=>head('Doctors & schedules','Marking a doctor on leave removes their slots from patient booking.')+
+ `<div class="card"><div class="tw"><table><thead><tr><th>Doctor</th><th>Specialty</th><th>Room</th><th>Hours</th><th>Waiting</th><th>Today</th></tr></thead><tbody>${S.docs.map(d=>`<tr><td><b>${d.n}</b></td><td>${d.sp}</td><td>${d.rm}</td><td>${d.hrs}</td><td>${S.queue.filter(q=>q.doc===d.id&&q.st==='wait').length}</td><td>${btn(d.ok?'Available':'On leave','docok',d.id,'sm '+(d.ok?'':'danger'))}</td></tr>`).join('')}</tbody></table></div></div>`;
+V.admin_queue=()=>head('Patient queue','All outpatient queues. Call the next patient from here or from the doctor’s screen.')+
+ S.docs.filter(d=>S.queue.some(q=>q.doc===d.id)).map(d=>`<div class="card" style="margin-bottom:16px"><div class="between" style="margin-bottom:10px"><h3>${d.n} <span class="muted">· ${d.sp}</span></h3>${btn('Call next','callnext',d.id,'primary sm')}</div>${qTable(d.id)}</div>`).join('');
+V.admin_surgery=()=>surgery(null);
+V.admin_resources=()=>head('Resources','Update occupancy as beds and equipment change hands.')+
+ `<div class="grid g2">${S.res.map((r,i)=>{const p=Math.round(r.occ/r.tot*100);return `<div class="card"><div class="between"><h3>${r.n}</h3>${chip(p+'% in use',p>=90?'crit':p>=75?'warn':'good')}</div><div class="big" style="margin:8px 0">${r.occ}<span class="muted" style="font-size:16px"> / ${r.tot}</span></div>${bar(p)}<div class="row" style="margin:12px 0 0">${btn('− 1','radj',i+',-1','sm')}${btn('+ 1','radj',i+',1','sm')}</div></div>`}).join('')}</div>`;
+V.admin_blood=()=>head('Blood bank','Edit your own inventory. Patients see it as verified once updated.')+
+ `<div class="card"><div class="between" style="margin-bottom:12px"><h3>${S.blood[0].n}</h3>${chip('Last verified · '+S.blood[0].ver,'good')}</div>${bloodGrid(S.blood[0],0,true,'All')}</div>
+ <p class="muted" style="margin-top:12px">Partner banks (sample) are read-only and appear on the patient screen.</p>`;
+V.admin_pharmacy=()=>head('Pharmacy stock','Hospital pharmacy inventory. Patients see availability in the Medicine finder.')+
+ `<div class="card"><div class="tw"><table><thead><tr><th>Medicine</th><th>Price / strip</th><th>Stock (strips)</th><th>Status</th><th>Adjust</th></tr></thead><tbody>${S.rx.map((r,i)=>{const s=rxState(r.s[0]);return `<tr><td><b>${r.n}</b></td><td>${inr(r.p)}</td><td class="mono">${r.s[0]}</td><td>${chip(s[0],s[1])}</td><td><span class="row" style="margin:0">${btn('− 10','rxadj',i+',-10','sm')}${btn('+ 10','rxadj',i+',10','sm')}</span></td></tr>`}).join('')}</tbody></table></div></div>`;
+V.admin_billing=()=>{
+ const paid=S.bills.filter(b=>b.st==='Paid').reduce((a,b)=>a+b.a,0),pend=S.bills.filter(b=>b.st!=='Paid').reduce((a,b)=>a+b.a,0);
+ return head('Billing')+`<div class="grid g3"><div class="card"><div class="lab">Collected</div><div class="big" style="margin-top:6px">${inr(paid)}</div></div><div class="card"><div class="lab">Pending</div><div class="big" style="margin-top:6px">${inr(pend)}</div></div></div>
+ <div class="card"><div class="tw"><table><thead><tr><th>Invoice</th><th>Patient</th><th>Details</th><th>Amount</th><th>Status</th></tr></thead><tbody>${S.bills.map((b,i)=>`<tr><td class="mono">${b.id}</td><td>${esc(b.pt)}</td><td>${b.d}</td><td>${inr(b.a)}</td><td>${b.st==='Paid'?chip('Paid','good'):btn('Mark paid','paid',i,'sm primary')}</td></tr>`).join('')}</tbody></table></div></div>`;
+};
+
+/* ---------- actions ---------- */
+const A={
+ role(r){S.role=r;S.view='home';paint(true);scrollTo(0,0)},
+ exit(){S.role=null;paint();scrollTo(0,0)},
+ go(v){S.view=v;paint();scrollTo(0,0)},
+ spec(s){S.spec=s;S.pick='';paint()},
+ day(i){S.day=+i;S.pick='';paint()},
+ pick(k){S.pick=k;paint()},
+ confirm(){
+  const p=S.pick.split('|'),d=doc(p[0]),day=+p[1],t=p[2],reason=(($('#reason')||{}).value||'').trim()||'General consultation';
+  S.taken[S.pick]=1;S.appts.push({id:Date.now(),doc:d.id,day:day,time:t,pt:ME,reason:reason,st:'Booked'});
+  let m='Booked '+d.n+' at '+t+'.';
+  if(day===0){const tok=S.tl[d.id]+'-'+String(nextTok(d.id)).padStart(2,'0');S.queue.push({tok:tok,doc:d.id,pt:ME,st:'wait'});m+=' Your token is '+tok+'.'}
+  S.pick='';S.view=day===0?'queue':'home';paint();toast(m);scrollTo(0,0);
+ },
+ callnext(id){
+  const cur=S.queue.find(q=>q.doc===id&&q.st==='in'),nx=S.queue.find(q=>q.doc===id&&q.st==='wait');
+  if(!cur&&!nx){toast('No patients waiting.');return}
+  if(cur)cur.st='done';if(nx)nx.st='in';sync();paint();toast(nx?'Now serving '+nx.tok:'Queue is clear');
+ },
+ taken(id){const m=S.meds.find(x=>x.id==id);m.taken=!m.taken;paint();toast(m.taken?'Marked as taken':'Marked as due')},
+ mon(id){const m=S.meds.find(x=>x.id==id);m.on=!m.on;paint();toast('Reminder '+(m.on?'on':'off'))},
+ alarm(id){const m=S.meds.find(x=>x.id==id);toast('Reminder: take '+m.n+' ('+m.note.toLowerCase()+')')},
+ addmed(){const n=$('#mN').value.trim();if(!n){toast('Enter a medicine name.');return}
+  S.meds.push({id:Date.now(),n:n,t:$('#mT').value||'09:00',note:$('#mNote').value.trim()||'As prescribed',taken:false,on:true});paint();toast('Reminder added')},
+ vt(t){S.vt=t;paint()},
+ addvital(){
+  const v=S.vit[S.vt];let ok=false;
+  if(S.vt==='bp'){const s=+$('#vA').value,d=+$('#vB').value;if(s>50&&d>30){v.s.push(s);v.d.push(d);ok=true}}
+  else{const x=+$('#vA').value;if(x>0){v.v.push(x);ok=true}}
+  if(!ok){toast('Enter a valid reading.');return}
+  v.l.push(TL);['l','s','d','v'].forEach(k=>{if(v[k]&&v[k].length>8)v[k].shift()});paint();toast('Reading saved');
+ },
+ copy(t){const ok=()=>toast('Copied '+t);try{navigator.clipboard.writeText(t).then(ok,()=>toast('Number: '+t))}catch(e){toast('Number: '+t)}},
+ alert(){toast('Prototype only: the live app alerts your saved contacts.')},
+ bg(g){S.bg=g;paint()},
+ rqset(v){S.q=v;paint()},
+ dl(c){S.dl=c;S.ans='';paint()},
+ ask(k){
+  const note=S.notes.filter(n=>n.pt===ME).slice(-1)[0],re={back:/review|come back|follow/i,avoid:/avoid|dry|do not/i,urgent:/report|immediately|fever|pain/i}[k];
+  const hit=simp(note.text).filter(l=>re.test(l));
+  S.ans=hit.length?hit.map(l=>`<div class="check"><span>•</span><span>${esc(l)}</span></div>`).join(''):'<p class="muted">Your approved note does not cover this. Please ask your care team.</p>';paint();
+ },
+ rec(i){S.rec=+i;paint()},
+ remind(i){S.fups[i].st='Sent';paint();toast('Reminder queued (prototype)')},
+ dcapprove(){
+  const pt=$('#dcPt').value,text=$('#dcText').value.trim();if(!text){toast('Add instructions first.');return}
+  S.notes.push({id:Date.now(),pt:pt,dr:'Dr. Meera Iyer',date:TL,title:pt===ME?'Your care after this visit':'Discharge instructions',text:text,tr:null});
+  paint();toast(pt===ME?'Approved. '+pt+' now sees it in the Discharge assistant.':'Approved and sent to '+pt+'.');
+ },
+ docok(id){const d=doc(id);d.ok=!d.ok;paint();toast(d.n+(d.ok?' is available':' marked on leave'))},
+ badj(a){const p=a.split(','),b=S.blood[+p[0]];b.st[p[1]]=Math.max(0,b.st[p[1]]+ +p[2]);b.ver='Today, '+now.toTimeString().slice(0,5);paint()},
+ rxadj(a){const p=a.split(','),r=S.rx[+p[0]];r.s[0]=Math.max(0,r.s[0]+ +p[1]);paint()},
+ radj(a){const p=a.split(','),r=S.res[+p[0]];r.occ=Math.max(0,Math.min(r.tot,r.occ+ +p[1]));paint()},
+ paid(i){S.bills[i].st='Paid';paint();toast('Invoice marked paid')}
+};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(b&&A[b.dataset.act])A[b.dataset.act](b.dataset.arg,b)});
+document.addEventListener('change',e=>{
+ const t=e.target;
+ if(t.dataset.chg==='lang'){S.lang=t.value;paint(true);return}
+ if(t.dataset.chg&&t.dataset.chg.indexOf('surg:')===0){const s=S.surg[+t.dataset.chg.split(':')[1]];s.st=t.value;toast(s.pt+': '+s.st);return}
+ if(t.dataset.cost){const k=t.dataset.cost;if(k.indexOf('t:')===0)S.cost.tests[k.slice(2)]=t.checked;else S.cost[k]=t.value;$('#costOut').innerHTML=costOut()}
+});
+document.addEventListener('input',e=>{
+ const t=e.target;
+ if(t.dataset.inp==='rq'){S.q=t.value;$('#results').innerHTML=finderRows()}
+ else if(t.dataset.inp==='dcprev'){$('#dcprev').innerHTML=simp(t.value).map(l=>`<div class="check"><span>•</span><span>${esc(l)}</span></div>`).join('')}
+ else if(t.dataset.cost==='days'){S.cost.days=t.value;$('#costOut').innerHTML=costOut()}
+});
+paint();
+})();
+  </script>
+ </body>
+</html>
