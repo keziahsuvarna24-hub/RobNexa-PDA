@@ -1118,7 +1118,12 @@ const S={role:null,view:'home',lang:'en',day:0,spec:'All',pick:'',vt:'bp',bg:'Al
    'நெஞ்சு வலி, மூச்சுத் திணறல் அல்லது மயக்கம் ஏற்பட்டால் உடனே மருத்துவமனையைத் தொடர்பு கொள்ளுங்கள்.',
    '7 நாட்களில் இதய நல வெளிநோயாளர் பிரிவில் மறு பரிசோதனைக்கு வாருங்கள்.']}}],
  res:[{n:'General ward beds',tot:120,occ:94},{n:'ICU beds',tot:20,occ:17},{n:'Operating theatres',tot:6,occ:3},{n:'Ventilators',tot:12,occ:5},{n:'Ambulances on duty',tot:4,occ:3}],
- bills:[{id:'INV-2041',pt:ME,d:'Angioplasty, 2-night stay',a:168500,st:'Pending'},{id:'INV-2040',pt:'Imran Sheikh',d:'Coronary angiography',a:23400,st:'Paid'},{id:'INV-2039',pt:'Joseph Thomas',d:'Appendicectomy, 3-night stay',a:96200,st:'Pending'},{id:'INV-2038',pt:'Kiran Patel',d:'Consultation + tests',a:2650,st:'Paid'}]
+ bills:[{id:'INV-2041',pt:ME,d:'Angioplasty, 2-night stay',a:168500,st:'Pending'},{id:'INV-2040',pt:'Imran Sheikh',d:'Coronary angiography',a:23400,st:'Paid'},{id:'INV-2039',pt:'Joseph Thomas',d:'Appendicectomy, 3-night stay',a:96200,st:'Pending'},{id:'INV-2038',pt:'Kiran Patel',d:'Consultation + tests',a:2650,st:'Paid'}],
+ rxOrders:[
+  {id:'RX-5101',pt:'Anika Rao',items:'Aspirin 75 mg, Clopidogrel 75 mg',time:'09:20',st:'Pending'},
+  {id:'RX-5102',pt:'Suresh Kumar',items:'Metformin 500 mg',time:'09:35',st:'Pending'},
+  {id:'RX-5103',pt:'Priya Nair',items:'Atorvastatin 20 mg',time:'10:05',st:'Dispensed'}
+ ]
 };
 
 /* ---------- helpers ---------- */
@@ -1135,14 +1140,15 @@ const rxState=u=>u===0?['Out of stock','crit']:u<15?['Low stock','warn']:['In st
 const NAV={
  patient:[['home','Overview'],['book','Book appointment'],['queue','Live queue'],['meds','Medicines'],['health','Health tracker'],['emergency','Emergency'],['blood','Blood availability'],['finder','Medicine finder'],['cost','Cost estimator'],['discharge','Discharge assistant']],
  doctor:[['home','Today'],['appts','Appointments'],['surgery','Surgery schedule'],['records','Patient records'],['followups','Follow-ups'],['dcprep','Discharge notes']],
- admin:[['home','Overview'],['docs','Doctors & schedules'],['queue','Patient queue'],['surgery','Surgery schedule'],['resources','Resources'],['blood','Blood bank'],['pharmacy','Pharmacy stock'],['billing','Billing']]
+ admin:[['home','Overview'],['docs','Doctors & schedules'],['queue','Patient queue'],['surgery','Surgery schedule'],['resources','Resources'],['blood','Blood bank'],['pharmacy','Pharmacy stock'],['billing','Billing']],
+ pharmacy:[['home','Overview'],['inventory','Medicine inventory'],['prescriptions','Prescription queue'],['suppliers','Stock alerts']]
 };
 const L={
  hi:{home:'सारांश',book:'अपॉइंटमेंट बुक करें',queue:'लाइव कतार',meds:'दवाइयाँ',health:'स्वास्थ्य ट्रैकर',emergency:'आपातकाल',blood:'रक्त उपलब्धता',finder:'दवा उपलब्धता',cost:'खर्च अनुमान',discharge:'डिस्चार्ज सहायक'},
  ta:{home:'மேலோட்டம்',book:'முன்பதிவு',queue:'நேரடி வரிசை',meds:'மருந்துகள்',health:'உடல்நல கண்காணிப்பு',emergency:'அவசரநிலை',blood:'இரத்த இருப்பு',finder:'மருந்து இருப்பு',cost:'செலவு மதிப்பீடு',discharge:'டிச்சார்ஜ் உதவியாளர்'}
 };
 const lab=(k,en)=>(S.role==='patient'&&L[S.lang]&&L[S.lang][k])||en;
-const WHO={patient:[ME,'Patient','AR'],doctor:['Dr. Meera Iyer','Cardiology','MI'],admin:['Hospital Admin','Operations','HA']};
+const WHO={patient:[ME,'Patient','AR'],doctor:['Dr. Meera Iyer','Cardiology','MI'],admin:['Hospital Admin','Operations','HA'],pharmacy:['Riya Sharma','Hospital Pharmacy','RS']};
 
 /* ---------- chart ---------- */
 function chart(labels,series,band,name){
@@ -1164,11 +1170,11 @@ const simp=t=>t.split(/\.\s+|\.$/).map(s=>s.trim()).filter(Boolean).map(s=>{MAP.
 /* ---------- landing ---------- */
 const MARK='<svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="var(--accent)"/><path d="M13 8h6v5h5v6h-5v5h-6v-5H8v-6h5z" fill="var(--accent-ink)"/><circle cx="25.5" cy="6.5" r="3" fill="var(--warn)"/></svg>';
 function landing(){
- const roles=[['patient','P','Patient','Book visits, check waiting times, keep up with medicines, track recovery.'],['doctor','D','Doctor','Run your queue and surgery list, review authorised records, send discharge notes.'],['admin','A','Hospital Admin','Manage doctors, queues, beds, blood, pharmacy stock and billing.']];
+ const roles=[['patient','P','Patient','Book visits, check waiting times, keep up with medicines, track recovery.'],['doctor','D','Doctor','Run your queue and surgery list, review authorised records, send discharge notes.'],['admin','A','Hospital Admin','Manage doctors, queues, beds, blood, pharmacy stock and billing.'],['pharmacy','Rx','Pharmacy','Manage medicine inventory, process prescriptions and monitor low stock.']];
  const map=[['Long waits and delays','Live queue with a wait estimate'],['Finding the right doctor','Availability by specialty and day'],['Unclear surgery and consult slots','Shared surgery schedule and slot booking'],['Missed doses and follow-ups','Medication and follow-up reminders'],['Tracking checkups and progress','Health tracker with trend charts'],['Slow emergency coordination','Emergency contacts and ER status'],['Finding blood fast','Verified blood-bank inventory'],['Language barriers','Hindi and Tamil for patient screens'],['Unknown costs and stock','Cost estimator and medicine finder'],['Complex discharge advice','Plain-language discharge assistant']];
  return `<div class="land">
  <div class="brand">${MARK}<span>Rob<b>Nexa</b></span></div>
- <section class="hero"><div><h1>Better care,<br><span>better connections.</span></h1><p class="lead">One place from the first booking to full recovery, for patients, doctors and hospital teams.</p></div>
+ <section class="hero"><div><h1>Better care,<br><span>better connections.</span></h1><p class="lead">One place from the first booking to full recovery, for patients, doctors, pharmacy and hospital teams.</p></div>
  <div class="roles" role="group" aria-label="Choose your role">${roles.map(r=>`<button class="role" data-act="role" data-arg="${r[0]}"><span class="ic">${r[1]}</span><span><b>${r[2]}</b><span class="d">${r[3]}</span></span><span class="chip info">Enter</span></button>`).join('')}</div></section>
  <section><div class="lab" style="margin-bottom:10px">The connected journey</div><ol class="journey"><li>Book<small>Pick a doctor and slot</small></li><li>Remind<small>Visit and dose alerts</small></li><li>Consult<small>Live queue, shorter waits</small></li><li>Medicate<small>Schedule and stock check</small></li><li>Track<small>Checkups and readings</small></li><li>Recover<small>Plain-language discharge</small></li></ol></section>
  <section><div class="lab" style="margin-bottom:10px">What RobNexa takes off your plate</div><div class="map">${map.map(m=>`<div><b>${m[0]}</b><span>${m[1]}</span></div>`).join('')}</div></section>
@@ -1179,7 +1185,7 @@ function landing(){
 const navHtml=()=>NAV[S.role].map(([k,en])=>{const n=k==='queue'&&S.role==='admin'?S.queue.filter(q=>q.st==='wait').length:0;return `<button class="nav ${S.view===k?'on':''} ${k==='emergency'?'em':''}" data-act="go" data-arg="${k}"><span>${lab(k,en)}</span>${n?`<span class="n">${n}</span>`:''}</button>`}).join('');
 function shell(){
  const w=WHO[S.role];
- return `<div class="app"><aside class="side"><div class="brand">${MARK}<span>Rob<b>Nexa</b></span></div><div class="rolebadge">${S.role==='admin'?'Hospital Admin':S.role} view</div><nav aria-label="Sections">${navHtml()}</nav><button class="exit" data-act="exit">Switch role</button></aside>
+ return `<div class="app"><aside class="side"><div class="brand">${MARK}<span>Rob<b>Nexa</b></span></div><div class="rolebadge">${S.role==='admin'?'Hospital Admin':S.role==='pharmacy'?'Pharmacy':S.role} view</div><nav aria-label="Sections">${navHtml()}</nav><button class="exit" data-act="exit">Switch role</button></aside>
  <main class="main"><div class="top"><div class="who"><span class="av">${w[2]}</span><div><b>${w[0]}</b><small>${w[1]}</small></div></div><div class="tools">${chip('Sample data','warn')}${S.role==='patient'?`<select id="lang" aria-label="Language" data-chg="lang">${opts([['en','English'],['hi','हिन्दी'],['ta','தமிழ்']],S.lang)}</select>`:''}</div></div><div id="view">${viewHtml()}</div></main></div>`;
 }
 const viewHtml=()=>{const f=V[S.role+'_'+S.view];return f?f():''};
@@ -1369,6 +1375,30 @@ V.admin_billing=()=>{
  <div class="card"><div class="tw"><table><thead><tr><th>Invoice</th><th>Patient</th><th>Details</th><th>Amount</th><th>Status</th></tr></thead><tbody>${S.bills.map((b,i)=>`<tr><td class="mono">${b.id}</td><td>${esc(b.pt)}</td><td>${b.d}</td><td>${inr(b.a)}</td><td>${b.st==='Paid'?chip('Paid','good'):btn('Mark paid','paid',i,'sm primary')}</td></tr>`).join('')}</tbody></table></div></div>`;
 };
 
+
+// PHARMACY
+V.pharmacy_home=()=>{
+ const low=S.rx.filter(r=>r.s[0]<15),pending=S.rxOrders.filter(o=>o.st==='Pending');
+ const total=S.rx.reduce((n,r)=>n+r.s[0],0);
+ return head('Pharmacy overview','A quick view of prescriptions, medicine availability and stock that needs attention.')+
+ `<div class="grid g4"><div class="card"><div class="lab">Medicine types</div><div class="big" style="margin-top:6px">${S.rx.length}</div><div class="muted sm">In catalogue</div></div><div class="card"><div class="lab">Total strips in stock</div><div class="big" style="margin-top:6px">${total.toLocaleString('en-IN')}</div><div class="muted sm">Hospital pharmacy</div></div><div class="card"><div class="lab">Low-stock medicines</div><div class="big" style="margin-top:6px">${low.length}</div><div class="muted sm">Below 15 strips</div></div><div class="card"><div class="lab">Pending prescriptions</div><div class="big" style="margin-top:6px">${pending.length}</div><div class="muted sm">Awaiting dispensing</div></div></div>
+ <div class="grid g2"><div class="card"><div class="between" style="margin-bottom:10px"><h3>Prescriptions to process</h3>${btn('View queue','go','prescriptions','sm primary')}</div><div class="list">${pending.map(o=>`<div><span><b>${o.id} · ${esc(o.pt)}</b><br><span class="muted sm">${esc(o.items)}</span></span>${chip('Pending','warn')}</div>`).join('')||'<p class="muted">No pending prescriptions.</p>'}</div></div>
+ <div class="card"><div class="between" style="margin-bottom:10px"><h3>Stock alerts</h3>${btn('Review stock','go','suppliers','sm')}</div><div class="list">${low.map(r=>`<div><span><b>${esc(r.n)}</b><br><span class="muted sm">${r.s[0]} strips remaining</span></span>${chip(rxState(r.s[0])[0],rxState(r.s[0])[1])}</div>`).join('')||'<p class="muted">All listed medicines are above the low-stock threshold.</p>'}</div></div></div>`;
+};
+V.pharmacy_inventory=()=>head('Medicine inventory','Review prices and update the hospital pharmacy stock. Changes also appear in the patient medicine finder and admin view.')+
+ `<div class="card"><div class="row"><div style="flex:1;min-width:220px"><label for="phSearch">Search medicine</label><input id="phSearch" placeholder="Search by medicine name" oninput="" data-inp="phsearch"></div><span class="muted sm">Use +10 / −10 to adjust strips.</span></div><div class="tw"><table><thead><tr><th>Medicine</th><th>Price / strip</th><th>Stock</th><th>Status</th><th>Adjust stock</th></tr></thead><tbody id="phInventoryRows">${pharmacyInventoryRows('')}</tbody></table></div></div>`;
+function pharmacyInventoryRows(query){
+ const q=String(query||'').toLowerCase();
+ return S.rx.map((r,i)=>({r,i})).filter(x=>x.r.n.toLowerCase().includes(q)).map(({r,i})=>{const st=rxState(r.s[0]);return `<tr><td><b>${esc(r.n)}</b></td><td>${inr(r.p)}</td><td class="mono">${r.s[0]} strips</td><td>${chip(st[0],st[1])}</td><td><span class="row" style="margin:0">${btn('− 10','rxadj',i+',-10','sm')}${btn('+ 10','rxadj',i+',10','sm primary')}</span></td></tr>`}).join('')||'<tr><td colspan="5" class="muted">No matching medicines.</td></tr>';
+}
+V.pharmacy_prescriptions=()=>head('Prescription queue','Review sample prescriptions and mark them as dispensed when completed.')+
+ `<div class="card"><div class="tw"><table><thead><tr><th>Prescription</th><th>Patient</th><th>Medicines</th><th>Received</th><th>Status / action</th></tr></thead><tbody>${S.rxOrders.map((o,i)=>`<tr><td class="mono">${o.id}</td><td><b>${esc(o.pt)}</b></td><td>${esc(o.items)}</td><td>${o.time}</td><td>${o.st==='Dispensed'?chip('Dispensed','good'):btn('Mark dispensed','rxdisp',i,'sm primary')}</td></tr>`).join('')}</tbody></table></div></div>`;
+V.pharmacy_suppliers=()=>{
+ const low=S.rx.map((r,i)=>({r,i})).filter(x=>x.r.s[0]<15);
+ return head('Stock alerts','Medicines with fewer than 15 strips are listed for reorder review.')+
+ `<div class="card"><div class="between" style="margin-bottom:10px"><h3>Reorder watchlist</h3>${chip(low.length+' alerts',low.length?'warn':'good')}</div>${low.length?`<div class="list">${low.map(({r,i})=>`<div><span><b>${esc(r.n)}</b><br><span class="muted sm">Current stock: ${r.s[0]} strips · Price: ${inr(r.p)} / strip</span></span>${btn('Add 10 strips','rxadj',i+',10','sm primary')}</div>`).join('')}</div>`:'<p class="muted">No reorder alerts at the moment.</p>'}</div>`;
+};
+
 /* ---------- actions ---------- */
 const A={
  role(r){S.role=r;S.view='home';paint(true);scrollTo(0,0)},
@@ -1422,6 +1452,7 @@ const A={
  docok(id){const d=doc(id);d.ok=!d.ok;paint();toast(d.n+(d.ok?' is available':' marked on leave'))},
  badj(a){const p=a.split(','),b=S.blood[+p[0]];b.st[p[1]]=Math.max(0,b.st[p[1]]+ +p[2]);b.ver='Today, '+now.toTimeString().slice(0,5);paint()},
  rxadj(a){const p=a.split(','),r=S.rx[+p[0]];r.s[0]=Math.max(0,r.s[0]+ +p[1]);paint()},
+ rxdisp(i){const o=S.rxOrders[+i];if(!o||o.st==='Dispensed')return;o.st='Dispensed';paint();toast(o.id+' marked as dispensed')},
  radj(a){const p=a.split(','),r=S.res[+p[0]];r.occ=Math.max(0,Math.min(r.tot,r.occ+ +p[1]));paint()},
  paid(i){S.bills[i].st='Paid';paint();toast('Invoice marked paid')}
 };
@@ -1436,6 +1467,7 @@ document.addEventListener('input',e=>{
  const t=e.target;
  if(t.dataset.inp==='rq'){S.q=t.value;$('#results').innerHTML=finderRows()}
  else if(t.dataset.inp==='dcprev'){$('#dcprev').innerHTML=simp(t.value).map(l=>`<div class="check"><span>•</span><span>${esc(l)}</span></div>`).join('')}
+ else if(t.dataset.inp==='phsearch'){$('#phInventoryRows').innerHTML=pharmacyInventoryRows(t.value)}
  else if(t.dataset.cost==='days'){S.cost.days=t.value;$('#costOut').innerHTML=costOut()}
 });
 paint();
